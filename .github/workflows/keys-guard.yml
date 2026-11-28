@@ -13,7 +13,7 @@ jobs:
     name: The committed key is the burned one
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # This repository is expected to commit a private key. The only thing that
       # must never happen is that the key is not the burned vector — a real key

@@ -32,7 +32,7 @@ jobs:
       TOKEN: ${{ secrets.ZAPHOD_CLUSTER_TOKEN }}
       ACTION: ${{ github.event.inputs.action || 'probe' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check the target
         run: |
