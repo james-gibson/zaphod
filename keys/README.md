@@ -7,6 +7,12 @@ allowed_signers   ssh-keygen allowed-signers file for the same principal
 FINGERPRINT       the pinned fingerprint CI checks the key against
 ```
 
+**Not quantum-safe.** Ed25519 signatures and age/X25519 encryption are classical;
+a quantum computer running Shor recovers the private key from the public half.
+That is harmless here because the private half is already public, but it is why
+this key must never be swapped into a real identity. See
+[`../docs/quantum-safety.md`](../docs/quantum-safety.md).
+
 ## Burned, not merely public
 
 This keypair is the lab's burned vector: the private half is published on

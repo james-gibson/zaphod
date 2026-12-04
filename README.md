@@ -35,6 +35,11 @@ keys/allowed_signers   ssh-keygen allowed-signers file for the same principal
 keys/FINGERPRINT       the pinned fingerprint CI checks the key against
 ```
 
+**Quantum safety:** the signatures are Ed25519 and the note encryption is age
+(X25519), both classical. OpenSSH protects transport with a hybrid KEX, but it
+cannot sign with ML-DSA. This fixture stays classical on purpose; a real identity
+needs isotope's ML-DSA-65 path. See [`docs/quantum-safety.md`](docs/quantum-safety.md).
+
 `scripts/guard-keys.sh` fails if the committed private key is not the burned
 vector. That is the guard that matters: this repository is *expected* to carry a
 private key, so the one thing worth refusing is a key that is not burned. A real
